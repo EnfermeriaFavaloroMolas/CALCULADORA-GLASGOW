@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complejo Sanitario Favaloro - Calculadora de Escala de Glasgow</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #0056a6;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #0056a6;
+        }
+        
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        label:hover {
+            background-color: #f0f8ff;
+            border-color: #0056a6;
+        }
+        
+        input[type="radio"]:checked + label {
+            background-color: #e6f2ff;
+            border-color: #0056a6;
+            font-weight: 600;
+        }
+        
+        .result-section {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            background-color: #f0f8ff;
+            border: 1px solid #cce5ff;
+        }
+        
+        .total-score {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #0056a6;
+        }
+        
+        .classification {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .severe {
+            background-color: #ffcccc;
+            color: #b30000;
+        }
+        
+        .moderate {
+            background-color: #fff0cc;
+            color: #b38600;
+        }
+        
+        .mild {
+            background-color: #e6ffe6;
+            color: #006600;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: #0056a6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>COMPLEJO SANITARIO FAVALORO</h1>
+            <h2>CALCULADORA DE ESCALA DE GLASGOW</h2>
+        </header>
+        
+        <main>
+            <div class="section">
+                <div class="section-title">Apertura Ocular (E)</div>
+                <div class="option-group">
+                    <div class="option">
+                        <input type="radio" id="eye4" name="eye" value="4">
+                        <label for="eye4">4 - Espontánea</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="eye3" name="eye" value="3">
+                        <label for="eye3">3 - A la orden verbal</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="eye2" name="eye" value="2">
+                        <label for="eye2">2 - Al estímulo doloroso</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="eye1" name="eye" value="1">
+                        <label for="eye1">1 - Ninguna</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Respuesta Motora (M)</div>
+                <div class="option-group">
+                    <div class="option">
+                        <input type="radio" id="motor6" name="motor" value="6">
+                        <label for="motor6">6 - Obedece órdenes</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="motor5" name="motor" value="5">
+                        <label for="motor5">5 - Localiza el dolor</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="motor4" name="motor" value="4">
+                        <label for="motor4">4 - Retirada normal</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="motor3" name="motor" value="3">
+                        <label for="motor3">3 - Flexión anormal</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="motor2" name="motor" value="2">
+                        <label for="motor2">2 - Extensión anormal</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="motor1" name="motor" value="1">
+                        <label for="motor1">1 - Ninguna</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Respuesta Verbal (V)</div>
+                <div class="option-group">
+                    <div class="option">
+                        <input type="radio" id="verbal5" name="verbal" value="5">
+                        <label for="verbal5">5 - Orientado</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="verbal4" name="verbal" value="4">
+                        <label for="verbal4">4 - Conversación confusa</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="verbal3" name="verbal" value="3">
+                        <label for="verbal3">3 - Palabras inapropiadas</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="verbal2" name="verbal" value="2">
+                        <label for="verbal2">2 - Sonidos incomprensibles</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="verbal1" name="verbal" value="1">
+                        <label for="verbal1">1 - Ninguna</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div>Puntuación Total:</div>
+                <div class="total-score" id="total-score">-</div>
+                <div>Clasificación:</div>
+                <div class="classification" id="classification">-</div>
+            </div>
+        </main>
+        
+        <footer>
+            ENFERMERÍA FAVALORO®
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const eyeInputs = document.querySelectorAll('input[name="eye"]');
+            const motorInputs = document.querySelectorAll('input[name="motor"]');
+            const verbalInputs = document.querySelectorAll('input[name="verbal"]');
+            const totalScoreElement = document.getElementById('total-score');
+            const classificationElement = document.getElementById('classification');
+            
+            // Función para calcular el puntaje total
+            function calculateScore() {
+                let eyeScore = 0;
+                let motorScore = 0;
+                let verbalScore = 0;
+                
+                // Obtener puntaje de apertura ocular
+                for (const input of eyeInputs) {
+                    if (input.checked) {
+                        eyeScore = parseInt(input.value);
+                        break;
+                    }
+                }
+                
+                // Obtener puntaje de respuesta motora
+                for (const input of motorInputs) {
+                    if (input.checked) {
+                        motorScore = parseInt(input.value);
+                        break;
+                    }
+                }
+                
+                // Obtener puntaje de respuesta verbal
+                for (const input of verbalInputs) {
+                    if (input.checked) {
+                        verbalScore = parseInt(input.value);
+                        break;
+                    }
+                }
+                
+                // Calcular puntaje total
+                const totalScore = eyeScore + motorScore + verbalScore;
+                
+                // Actualizar la interfaz
+                updateResult(totalScore);
+            }
+            
+            // Función para actualizar el resultado
+            function updateResult(totalScore) {
+                if (totalScore > 0) {
+                    totalScoreElement.textContent = totalScore;
+                    
+                    // Clasificar según el puntaje como TCE
+                    let classification = '';
+                    let className = '';
+                    
+                    if (totalScore <= 8) {
+                        classification = 'TCE GRAVE';
+                        className = 'severe';
+                    } else if (totalScore <= 12) {
+                        classification = 'TCE MODERADO';
+                        className = 'moderate';
+                    } else {
+                        classification = 'TCE LEVE';
+                        className = 'mild';
+                    }
+                    
+                    classificationElement.textContent = classification;
+                    classificationElement.className = 'classification ' + className;
+                } else {
+                    totalScoreElement.textContent = '-';
+                    classificationElement.textContent = '-';
+                    classificationElement.className = 'classification';
+                }
+            }
+            
+            // Agregar event listeners a todos los inputs
+            for (const input of eyeInputs) {
+                input.addEventListener('change', calculateScore);
+            }
+            
+            for (const input of motorInputs) {
+                input.addEventListener('change', calculateScore);
+            }
+            
+            for (const input of verbalInputs) {
+                input.addEventListener('change', calculateScore);
+            }
+        });
+    </script>
+</body>
+</html>
